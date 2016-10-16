@@ -65,4 +65,4 @@ When a `player` receives a message from other `players` he will receive an event
 ### TODO:
 - Whispering to a single or a specific set of `players`.
 
-## [Lists of event messages]()
+## [Lists of event messages](https://github.com/Adrael/battleship2.0/wiki/Events)
