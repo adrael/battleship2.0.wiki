@@ -16,12 +16,12 @@ To receive a particular event from the server:
 
 ## All events
 
-[From **client** to **server**](https://github.com/Adrael/battleship2.0/wiki/client-to-server)
+[From **client** to **server**](https://github.com/Adrael/battleship2.0/wiki/events-client-to-server)
 - `create game`
 - `join game`
 - `leave game`
 - `list game`
 - `message`
 
-[From **server** to **client**](https://github.com/Adrael/battleship2.0/wiki/server-to-client)
+[From **server** to **client**](https://github.com/Adrael/battleship2.0/wiki/events-server-to-client)
 ***TODO***
