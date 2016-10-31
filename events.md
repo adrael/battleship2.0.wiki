@@ -20,8 +20,26 @@ To receive a particular event from the server:
 - `create game`
 - `join game`
 - `leave game`
-- `list game`
+- `list games`
+- `ready`
+- `place ships`
+- `play turn`
 - `message`
 
 [From **server** to **client**](https://github.com/Adrael/battleship2.0/wiki/events-server-to-client)
-***TODO***
+- `error`
+- `game created`
+- `game left`
+- `game state`
+- `list games`
+- `message`
+- `new player`
+- `new round`
+- `nickname`
+- `play turn`
+- `player left`
+- `player ready`
+- `players infos`
+- `refused`
+- `ship placement`
+- `turn results`
