@@ -72,12 +72,60 @@
 
 ***
 
-=== TODO ===
+### `play turn`
+- **description:** Received after the player submit its actions for the turn. This will inform the player if its move is valid or not. 
+- **parameters:** returns `true` if the actions are valid, otherwise an `Object` with the following parameters:
+  - `error` : (`string`) the error message
 
-- `play turn`
-- `player left`
-- `player ready`
-- `players infos`
-- `refused`
-- `ship placement`
-- `turn results`
+***
+
+### `player left`
+- **description:** Received after a player has left the game.
+- **parameters:** returns an `Object` with the following parameters:
+  - `nickname` : (`string`) the nickname of the player who left the game
+
+***
+
+### `player ready`
+- **description:** Received after a player updated its status when the game is in 'READY' state.
+- **parameters:** returns an `Object` with the following parameters:
+  - `nickname` : (`string`) the nickname of the player that updates its status
+  - `isReady` : (`boolean`) the updated status
+
+***
+
+### `players infos`
+- **description:** Informs the player about the health and score of all the players of its game (him included).
+- **parameters:** returns a `List of players`, `player` being an `Object` with the following parameters:
+  - `nickname` : (`string`)
+  - `score` : (`integer`)
+  - `maxHealth` : (`integer`)
+  - `health` : (`integer`)
+
+***
+
+### `refused`
+- **description:** Received in case the player tried to connect to a game, and the connection was refused. It could be because the player didn't submit the correct password, or because the game couldn't accept anymore player.
+- **parameters:** (***No parameter***)
+
+***
+
+### `ship placement`
+- **description:** Received after the player submit its ships placement.
+- **parameters:** Returns `true` if the placement is valid, otherwise, it returns an `Object` with the following parameters:
+  - `error` : (`string`) the error message
+
+***
+
+### `turn results` TODO - Review that part
+- **description:** Received after the turn is processed.
+- **parameters:** Returns an `Object` with the following parameters:
+  - `hits` : (`List`) A list of `hit` with the following parameters:
+    - `x` : (`integer`) the X position of the action
+    - `y` : (`integer`) the Y position of the action
+    - `owner` : (`string`) the nickname of the owner of the action
+    - `ship` : (`Object`) the ship the action affect with the following parameters
+      - `owner` : (`string`) the nickname of the owner of the ship
+      - `id` : (`string`) the ship's id
+      - `localHit` : (`{x, y}`) the local hit of the ship
+  - `scores` : (`Object`) the key is the nickname of the player, the value is the score of the action.
