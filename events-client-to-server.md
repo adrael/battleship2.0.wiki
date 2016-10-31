@@ -32,13 +32,14 @@
 - **parameters:**
 ```js
 {
-    "gameId" : "string" // The id of the game the client wants to join in. The game id can be found with the request `game lists`
+    "gameId" : "string", // The id of the game the client wants to join in. The game id can be found with the request `game lists`
+    "password" : "string" // [OPTIONAL] not required if the game isn't password-protected
 }
 ```
 - **possible response:**
   - `new player`: The client successfully join the game.
   - `refused`: The game refused the client.
-  - `error`: The parameter `gameId` was missing from the request.
+  - `error`: The parameter `gameId` was missing from the request, or the submitted `password` is incorrect
 
 ***
 
