@@ -139,7 +139,7 @@
      "score" : "integer"
      "maxHealth" : "integer"
      "health" : "integer"
- } [, ...]]
+ } [, …]]
 ```
 
 ***
@@ -164,12 +164,28 @@
 ### `turn results` TODO - Review that part
 - **description:** Received after the turn is processed.
 - **parameters:** Returns an `Object` with the following parameters:
-  - `hits` : (`List`) A list of `hit` with the following parameters:
-    - `x` : (`integer`) the X position of the action
-    - `y` : (`integer`) the Y position of the action
-    - `owner` : (`string`) the nickname of the owner of the action
-    - `ship` : (`Object`) the ship the action affect with the following parameters
-      - `owner` : (`string`) the nickname of the owner of the ship
-      - `id` : (`string`) the ship's id
-      - `localHit` : (`{x, y}`) the local hit of the ship
-  - `scores` : (`Object`) the key is the nickname of the player, the value is the score of the action.
+```js
+{
+    "actions" : [{
+        "x" : "integer",
+        "y" : "integer",
+        "type" : "string", // can only be `bomb` at the moment
+        "owner" : "string", // the nickname of the player
+        "result" : "list of Results"
+    } [, actions]],
+    "turnScores" : [{
+        "nickname" : "string",
+        "score" : "integer", // score of the round
+    } [, scores]],
+    "players" : [{
+        "nickname" : "string",
+        "score" : "integer", // score of the party
+        "health" : "integer",
+        "maxHealth" : "integer"
+    } [, players]],
+    "events" : [{
+        "type" : "string", // the nature of the event `dead`
+        "target" : "string" // the player nickname that is concerned by the event
+    ] [, events]]
+}
+```
