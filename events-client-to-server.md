@@ -17,7 +17,7 @@
 ```js
 {
     "name" : "string", // the name of the game
-    "maxPlayers" : "integer, // the number max of player
+    "maxPlayers" : "integer", // the number max of player
     "password" : "string" // [OPTIONAL] if not empty, the game will take that has password
 }
 ```
